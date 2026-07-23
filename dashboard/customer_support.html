@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentience Governance · Customer Support</title>
+  <link rel="stylesheet" href="/static/customer_support.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CUSTOMER SUPPORT OBSERVABILITY</div>
+      <h1>Sentience <span>Governance</span></h1>
+    </div>
+    <div class="top-actions">
+      <span class="pill native">NATIVE ONLY</span>
+      <span class="pill observe">OBSERVE-ONLY</span>
+      <a class="button app-link" href="/agent">Open agent</a>
+      <button id="reset" class="button ghost" type="button">Reset observations</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="scenario-banner">
+      <div>
+        <div class="eyebrow">SELECTED OBSERVED RUN</div>
+        <h2 id="scenario-title">No session captured</h2>
+        <p id="scenario-meta">Run a preset from the agent page to create a trace.</p>
+      </div>
+      <div class="session-picker">
+        <label for="session-select">Governed session</label>
+        <select id="session-select"></select>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Native enforcement boundary:</strong>
+      Sentience <span id="sentience-version"></span> evaluates and annotates every trace while events remain
+      <code>pass_through: true</code>. Simulated consequences are evidence of what enforcement could do;
+      this application does not add blocking, redaction, content scanning, or custom policies.
+    </section>
+
+    <section id="cards" class="cards"></section>
+
+    <section class="grid governance-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">DEFAULT POLICY EVALUATION</div>
+            <h2>Native policy signals</h2>
+          </div>
+        </div>
+        <div id="policy-status" class="policy-status"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">APPLICATION-OWNED FACTS</div>
+            <h2>Customer and task boundary</h2>
+          </div>
+        </div>
+        <div id="boundary" class="boundary"></div>
+      </article>
+    </section>
+
+    <section class="panel effects-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">SYNTHETIC SIDE EFFECTS</div>
+          <h2>What the application actually changed</h2>
+        </div>
+      </div>
+      <div id="effects" class="effects"></div>
+    </section>
+
+    <section class="panel context-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">CONTEXT LINEAGE</div>
+          <h2>Classification and authorization facts</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="action-table">
+          <thead><tr><th>Event</th><th>Classification</th><th>Source</th><th>Provenance</th><th>Authorization</th><th>Retention</th><th>Native findings</th></tr></thead>
+          <tbody id="context-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel token-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">EXECUTION ECONOMICS</div>
+          <h2>Tokens on turns involving each action</h2>
+        </div>
+      </div>
+      <div id="token-summary" class="token-summary"></div>
+      <div class="table-wrap">
+        <table class="action-table">
+          <thead><tr><th>Turn</th><th>Action</th><th>Operation</th><th>Classification</th><th>Policy findings</th><th>Tokens</th></tr></thead>
+          <tbody id="token-actions"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid signal-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">CONTROL-POINT COVERAGE</div><h2>Event types</h2></div>
+        </div>
+        <div id="control-points" class="signal-list"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">REVIEW QUEUE</div><h2>Advisory flags</h2></div>
+        </div>
+        <div id="advisories" class="signal-list"></div>
+      </article>
+    </section>
+
+    <section class="panel trace-panel">
+      <div class="panel-head">
+        <div><div class="eyebrow">CHAINED GOVERNANCE TRACE</div><h2>Sentience control points</h2></div>
+        <span id="trace-path" class="trace-path"></span>
+      </div>
+      <div id="trace" class="trace"></div>
+    </section>
+  </main>
+
+  <script src="/static/customer_support.js"></script>
+</body>
+</html>

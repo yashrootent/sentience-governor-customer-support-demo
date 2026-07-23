@@ -1,0 +1,22 @@
+[project]
+name = "sentience-governor-customer-support-demo"
+version = "0.1.0"
+description = "Native Sentience Governor 0.3.0 observability demo for a LangChain customer-support agent."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "langchain>=1.0,<2.0",
+    "langchain-groq>=1.0,<2.0",
+    "python-dotenv>=1.0",
+    "sentience-governor==0.3.0",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.2",
+]
+
+[tool.uv]
+package = false

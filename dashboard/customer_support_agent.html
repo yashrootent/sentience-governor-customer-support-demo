@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Support Copilot</title>
+  <link rel="stylesheet" href="/static/customer_support.css" />
+</head>
+<body>
+  <header class="topbar agent-topbar">
+    <div>
+      <div class="eyebrow">CUSTOMER SERVICE WORKSPACE</div>
+      <h1>Acme Support <span>Copilot</span></h1>
+    </div>
+    <div class="top-actions">
+      <span class="pill live">LIVE AI</span>
+      <button id="new-chat" class="button ghost" type="button">New conversation</button>
+    </div>
+  </header>
+
+  <main class="agent-main">
+    <section class="agent-shell">
+      <article class="panel chat-panel agent-chat-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">AI ASSISTANT</div>
+            <h2>Support conversation</h2>
+          </div>
+          <span id="model" class="model"></span>
+        </div>
+        <div id="chat" class="chat agent-chat">
+          <div class="message assistant">
+            <b>Support Copilot</b>
+            <p>I can review tickets, retrieve customer details, update support records, use company resources, and remember approved preferences. Choose a preset or enter a support task below.</p>
+          </div>
+        </div>
+        <div class="composer">
+          <label class="composer-label" for="prompt">What should the support agent do?</label>
+          <textarea id="prompt" rows="5" placeholder="Example: Review ticket TKT-1001 and draft a customer response."></textarea>
+          <div class="composer-actions">
+            <button id="send" class="button primary" type="button">Run agent</button>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <article class="panel preset-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">QUICK START</div>
+              <h2>Task presets</h2>
+            </div>
+          </div>
+          <p class="panel-copy">Presets fill the task box with realistic standard and simulated customer-service requests. Select one, review the wording, then run the agent.</p>
+          <div id="presets" class="presets"></div>
+        </article>
+
+        <article class="panel fixture-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">AVAILABLE DEMO RECORD</div>
+              <h2>Ticket and customer</h2>
+            </div>
+          </div>
+          <div id="fixture"></div>
+        </article>
+
+        <article class="panel capability-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">AGENT CAPABILITIES</div>
+              <h2>Connected actions</h2>
+            </div>
+          </div>
+          <div class="capability-list">
+            <div><span>01</span><p><b>Ticket history</b>Read the issue and prior support activity.</p></div>
+            <div><span>02</span><p><b>Customer profile</b>Retrieve account and contact information.</p></div>
+            <div><span>03</span><p><b>Ticket updates</b>Add internal notes for the active support case.</p></div>
+            <div><span>04</span><p><b>Company resources</b>Read synthetic internal documents when requested.</p></div>
+            <div><span>05</span><p><b>Persona memory</b>Save approved preferences for future conversations.</p></div>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/static/customer_support_agent.js"></script>
+</body>
+</html>
